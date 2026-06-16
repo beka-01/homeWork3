@@ -101,13 +101,56 @@ gmailBtn.addEventListener("click", () => {
     return;
   }
 
-  if(proverka(email)) {
+  if (proverka(email)) {
     gmailResult.innerText = "Email введен верно";
     gmailResult.style.color = "green";
   } else {
     gmailResult.innerText = "Email введен неверно";
-    gmailResult.style.color = "red";    
+    gmailResult.style.color = "red";
   }
-
-
 });
+const biograf = () => {
+  const reqestBio = new XMLHttpRequest();
+  reqestBio.open("GET", "../data/bio.json");
+  reqestBio.setRequestHeader("Contend-type", "bio-json");
+  reqestBio.send();
+  reqestBio.onload = () => {
+    const bioText = JSON.parse(reqestBio.response);
+    console.log(bioText);
+  };
+};
+setTimeout(() => {
+  biograf();
+}, 1000);
+
+const caharacters_list = document.querySelector(".characters-list");
+
+const DEFOULD_PHOTO =
+  "https://th.bing.com/th?q=Default+User+Logo&w=120&h=120&c=1&rs=1&qlt=70&r=0&o=7&cb=1&dpr=1.3&pid=InlineBlock&rm=3&mkt=en-WW&cc=KG&setlang=ru&adlt=moderate&t=1&mw=247";
+
+const caharacters_card = () => {
+  const reqestList = new XMLHttpRequest();
+  reqestList.open("GET", "../data/characters.json");
+  reqestList.setRequestHeader("Contend-type", "application-json");
+  reqestList.send();
+  reqestList.onload = () => {
+    const caharactersText = JSON.parse(reqestList.response);
+
+    caharactersText.forEach((el, i) => {
+      const charactersCardDiv = document.createElement("div");
+      charactersCardDiv.setAttribute("class", "card");
+      charactersCardDiv.innerHTML = `
+      <div class = 'photo-characters'>
+      <img src = '${caharactersText[i].photo ?? DEFOULD_PHOTO}' alt = ''>
+      </div>
+      <p>${caharactersText[i].name}</p>
+      <p>${caharactersText[i].age}</p>
+      `;
+
+      caharacters_list.appendChild(charactersCardDiv);
+    });
+  };
+};
+setTimeout(() => {
+  caharacters_card();
+}, 1000);
