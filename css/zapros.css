@@ -1,0 +1,47 @@
+.contand {
+  margin-top: 90px;
+  margin: 0 auto;
+  flex: 1;
+  max-width: 1300px;
+}
+.card-grid {
+  margin-top: 90px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 20px;
+}
+.card {
+  border: 1px solid #181818;
+  padding: 15px;
+  width: 600px;
+  height: 500px;
+  border-radius: 20px;
+  backdrop-filter: blur(2px);
+  background: rgba(260, 260, 260, 0.5);
+  box-shadow: 0 8px 15px rgb(0, 0, 0, 0.5);
+  transition: 300ms;
+}
+.card:hover {
+  transform: translateY(-10px);
+}
+
+.card-image {
+  width: 100%;
+  height: 300px;
+  box-shadow: 0 8px 15px rgb(0, 0, 0, 0.2);
+
+  object-fit: cover;
+  border-radius: 20px;
+}
+.card-title {
+  color: #181818;
+}
+.card-description {
+  color: #333;
+}
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
